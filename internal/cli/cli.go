@@ -19,11 +19,11 @@ import (
 	"github.com/mad01/thismoon/kit/agentdoc/agentcli"
 	"github.com/mad01/thismoon/kit/envdefault"
 	"github.com/mad01/thismoon/kit/timespan"
-	"github.com/mad01/thismoon/tools/worklog"
-	"github.com/mad01/thismoon/tools/worklog/internal/config"
-	"github.com/mad01/thismoon/tools/worklog/internal/mcpserver"
-	"github.com/mad01/thismoon/tools/worklog/internal/scan"
-	"github.com/mad01/thismoon/tools/worklog/internal/store"
+	"github.com/mad01/worklog"
+	"github.com/mad01/worklog/internal/config"
+	"github.com/mad01/worklog/internal/mcpserver"
+	"github.com/mad01/worklog/internal/scan"
+	"github.com/mad01/worklog/internal/store"
 )
 
 // Execute runs the root command.
@@ -80,7 +80,7 @@ operating doc.`, worklog.DefaultRoot, defaultConfigPath())
 }
 
 // defaultConfigPath is the compiled default for help text. A home directory
-// that will not resolve is a real error everywhere it matters (docs/adr/0011),
+// that will not resolve is a real error everywhere it matters (thismoon ADR-0011),
 // but help text is not one of those places, so it falls back to the
 // conventional spelling.
 func defaultConfigPath() string {
@@ -102,7 +102,7 @@ func (a *app) config() (config.Config, error) {
 
 // store returns the store wired with the configured upstream, cloning it
 // first when the store directory is missing (fresh machine). A failed
-// bootstrap clone is a stderr warning, not an error (docs/adr/0049).
+// bootstrap clone is a stderr warning, not an error (docs/adr/0002).
 func (a *app) store() (*store.Store, error) {
 	cfg, err := a.config()
 	if err != nil {
@@ -133,7 +133,7 @@ func remote(rc config.Remote) store.Remote {
 }
 
 // warnPush downgrades a push failure (ErrPush) to a stderr warning
-// (docs/adr/0049).
+// (docs/adr/0002).
 func warnPush(err error) error {
 	if errors.Is(err, store.ErrPush) {
 		fmt.Fprintf(os.Stderr, "warning: %v\n", err)
@@ -165,7 +165,7 @@ func (a *app) scanCmd() *cobra.Command {
 	var since string
 	c := &cobra.Command{
 		Use:   "scan",
-		Short: "Digest recent Claude session transcripts as JSON (for /worklog-backfill)",
+		Short: "Digest recent Claude session transcripts as JSON, for importing past work",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			d, err := parseSince(since)

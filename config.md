@@ -38,7 +38,7 @@ personal — so a compiled-in guess would misfile another machine's sessions
 rather than admit it does not know. With none of them set, no path and no
 key is personal. The host rule of `scan.checkout_roots` still runs: a
 checkout of a host other than github.com under the default root `/code/src/`
-counts as internal (docs/adr/0048). Every other session comes back with
+counts as internal (docs/adr/0001). Every other session comes back with
 `context: "unknown"` and all of its ticket references surfaced together for
 human review, which is the same handling a genuinely mixed session already
 gets. Nothing is filed by another machine's guess, and nothing is dropped.
@@ -79,7 +79,9 @@ profile label to URL, resolved at runtime by reading ralph's
 `config.local.toml` for the machine's profiles. That read is gone.
 Provisioning writes a machine's class once and nothing changes it between
 runs, so picking the upstream is a provisioning concern, not a runtime
-one. That is the same conclusion docs/adr/0010 reached for the guard tools.
+one. That is the same conclusion
+[thismoon ADR-0010](https://github.com/mad01/thismoon/blob/main/docs/adr/0010-standalone-guard-tool-configs.md)
+reached for the guard tools.
 The layer that installs this file writes the URL for the machine it installs
 on. A config still carrying `upstreams` with no `url` resolves to no remote,
 so worklog warns on stderr rather than going quietly local-only; replace the

@@ -1,0 +1,18 @@
+# worklog
+
+> A CLI and a Model Context Protocol (MCP) server that keep resumable work state for long tasks across agent sessions, keyed by ticket or topic and not by working directory. The store is a local git repo of markdown files, with an optional private remote. Release binaries are for macOS on Apple Silicon.
+
+One Go module, `github.com/mad01/worklog`, under the MIT license. The binary prints its agent-facing docs with `worklog docs`.
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/mad01/worklog/main/README.md): what worklog does, the install, the commands and the MCP tools
+- [Operating](https://raw.githubusercontent.com/mad01/worklog/main/operating.md): how `worklog` runs, where its config and state live, its failure modes and the first moves when it breaks
+- [Configuration](https://raw.githubusercontent.com/mad01/worklog/main/config.md): every config key and environment variable, with a full example
+- [Architecture](https://raw.githubusercontent.com/mad01/worklog/main/architecture.md): the package structure, the data flow of a checkpoint, a read and a scan, storage and interfaces
+- [Why](https://raw.githubusercontent.com/mad01/worklog/main/why.md): the problem worklog solves, why it is a tool of its own, and its non-goals
+- [Releasing](https://raw.githubusercontent.com/mad01/worklog/main/docs/releasing.md): how a release is cut, what it carries, how to verify a download, and the repo settings the workflows need
+
+## Skills
+
+- [worklog](https://raw.githubusercontent.com/mad01/worklog/main/skills/worklog/SKILL.md): saves and resumes work state across sessions

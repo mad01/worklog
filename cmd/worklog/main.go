@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/mad01/thismoon/tools/worklog/internal/cli"
+	"github.com/mad01/worklog/internal/cli"
 )
 
 func main() {

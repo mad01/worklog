@@ -7,8 +7,8 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/mad01/thismoon/tools/worklog/internal/config"
-	"github.com/mad01/thismoon/tools/worklog/internal/store"
+	"github.com/mad01/worklog/internal/config"
+	"github.com/mad01/worklog/internal/store"
 )
 
 type itemView struct {
@@ -28,7 +28,7 @@ type handlers struct{ configPath string }
 
 // store mirrors the CLI's store construction: remote resolved from the config,
 // with a bootstrap clone when the store directory is missing. A failed clone
-// is dropped, not returned (docs/adr/0049). A config that exists but cannot be
+// is dropped, not returned (docs/adr/0002). A config that exists but cannot be
 // read is returned, since it decides where writes get pushed.
 func (h *handlers) store() (*store.Store, error) {
 	path, err := config.Path(h.configPath)

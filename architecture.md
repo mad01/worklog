@@ -92,5 +92,7 @@ Config surfaces: `$WORKLOG_DIR` (store root), `--config` / `$WORKLOG_CONFIG`
 / `config.yaml` under `$XDG_CONFIG_HOME` or `~/.config` (scan firewall
 strings and the store's `remote.url`), `$CLAUDE_PROJECTS_DIR` (transcript
 root, used by tests). The machine-private firewall values ship as a config
-overlay from the consuming repo per docs/adr/0006; the classification lists
-have no built-in values, so an unconfigured worklog classifies nothing.
+overlay from the consuming repo
+([thismoon ADR-0006](https://github.com/mad01/thismoon/blob/main/docs/adr/0006-recipe-layering-and-platform-deps.md)).
+The classification lists have no built-in values, so an unconfigured worklog
+applies only the host rule for checkouts (docs/adr/0001).

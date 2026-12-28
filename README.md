@@ -41,9 +41,52 @@ upstream from a profile label. Full reference: [config.md](config.md).
 
 ## Install
 
-```bash
+From a checkout of this repo, with Go installed:
+
+```sh
 make install   # builds and installs to ~/code/bin/worklog
 ```
+
+`make install` also applies an adhoc codesign signature, which macOS 15+
+requires for stdio MCP binaries.
+
+### With mise
+
+[mise](https://mise.jdx.dev) installs the released binary, macOS arm64 only:
+
+```sh
+mise use -g github:mad01/worklog
+```
+
+mise installs the binary and nothing else. The skill and the MCP server come
+from the [Claude Code plugin](#claude-code-plugin).
+
+### From a release
+
+Each release, tagged `vX.Y.Z`, carries the binary as
+`worklog_vX.Y.Z_darwin_arm64.tar.gz`, the MCP bundle
+`worklog_vX.Y.Z_darwin_arm64.mcpb`, a `checksums.txt` over both, and
+`checksums.txt.bundle`, a keyless cosign signature of the checksums.
+[docs/releasing.md](docs/releasing.md#verifying-a-download) has the commands
+that verify a download. Releases up to 0.15.0 came from the
+[thismoon](https://github.com/mad01/thismoon) repo, tagged `worklog/vX.Y.Z`.
+
+### Claude Code plugin
+
+```
+/plugin install worklog --marketplace mad01/worklog
+```
+
+On a Claude Code version without `--marketplace`, add the marketplace first:
+
+```
+/plugin marketplace add mad01/worklog
+/plugin install worklog@worklog
+```
+
+The plugin adds the worklog skill and registers the MCP server. It does not
+carry the binary: install `worklog` first (above) and keep it on `PATH`,
+since the plugin starts the server as `worklog mcp`.
 
 ## Usage
 
@@ -74,7 +117,8 @@ tools so an agent can checkpoint and resume without shelling out:
 `paused`, or `done`), so the closing checkpoint can mark the item done in the
 same write.
 
-On a standalone install, register it once:
+The Claude Code plugin registers it. On an install without the plugin,
+register it once:
 
 ```sh
 claude mcp add --scope user worklog -- worklog mcp
@@ -82,7 +126,8 @@ claude mcp add --scope user worklog -- worklog mcp
 
 On a ralph-managed machine, skip the manual command: registration is
 machine-private wiring that ships from the consuming repo's companion
-recipe, unsandboxed as first-party code (`docs/adr/0006` at the repo root).
+recipe, unsandboxed as first-party code
+([thismoon ADR-0006](https://github.com/mad01/thismoon/blob/main/docs/adr/0006-recipe-layering-and-platform-deps.md)).
 See [`CLAUDE.md`](CLAUDE.md) for the two-layer build/install vs. wiring
 split.
 
@@ -120,3 +165,9 @@ the ticket-scan firewall.
 - [operating](operating.md): runtime behavior, failure modes, first moves
 - [why](why.md): why this component exists
 - [config](config.md): configuration reference
+- [releasing](docs/releasing.md): how a release is cut and verified
+- [decision records](docs/adr/): why the ticket firewall and the store remote work as they do
+
+## License
+
+[MIT](LICENSE)

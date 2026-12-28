@@ -1,0 +1,27 @@
+{
+  "name": "worklog",
+  "version": "0.15.0",
+  "description": "Save and resume work state across agent sessions, keyed by ticket or topic. Ships the worklog skill and registers the worklog MCP server; the worklog binary must be installed and on PATH.",
+  "author": {
+    "name": "mad01",
+    "url": "https://github.com/mad01"
+  },
+  "homepage": "https://github.com/mad01/worklog",
+  "repository": "https://github.com/mad01/worklog",
+  "license": "MIT",
+  "keywords": [
+    "worklog",
+    "memory",
+    "sessions",
+    "tickets",
+    "mcp"
+  ],
+  "mcpServers": {
+    "worklog": {
+      "command": "worklog",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}

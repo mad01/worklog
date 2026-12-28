@@ -2,7 +2,7 @@
 // there is fine — worklog runs on built-in defaults — but a file that exists
 // and cannot be read or parsed is an error: it carries this machine's
 // ticket-firewall strings and the store's push remote, and dropping those
-// without a word looks exactly like working software (docs/adr/0011).
+// without a word looks exactly like working software (thismoon ADR-0011).
 package config
 
 import (
@@ -38,7 +38,7 @@ type Remote struct {
 	Push *bool `yaml:"push,omitempty"`
 	// Upstreams is the retired profile-keyed form of URL, still parsed so a
 	// config carrying it can be told it is no longer read. Which machine gets
-	// which upstream is a provisioning concern (docs/adr/0010): the layer that
+	// which upstream is a provisioning concern (thismoon ADR-0010): the layer that
 	// installs this file writes the URL for the machine it installs on.
 	Upstreams map[string]string `yaml:"upstreams,omitempty"`
 }
@@ -57,7 +57,7 @@ func (r Remote) RetiredUpstreams() bool {
 }
 
 // Scan carries the ticket-firewall strings for `worklog scan`
-// (docs/adr/0048). Empty fields fall back to the scan package's built-in
+// (docs/adr/0001). Empty fields fall back to the scan package's built-in
 // defaults where it has any.
 type Scan struct {
 	// LinearPrefixes lists the TEAM-NN key prefixes routed to the personal
@@ -82,7 +82,7 @@ type Scan struct {
 // --config flag or $WORKLOG_CONFIG), otherwise config.yaml in worklog's
 // directory under $XDG_CONFIG_HOME or ~/.config. A home directory that cannot
 // be resolved is an error, never a path relative to the working directory
-// (docs/adr/0011).
+// (thismoon ADR-0011).
 func Path(override string) (string, error) {
 	if override != "" {
 		return confdir.Expand(override)

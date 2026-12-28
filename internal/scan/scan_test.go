@@ -781,7 +781,7 @@ func TestConfigOverrides(t *testing.T) {
 // config file no marker or prefix is set, so a session on a github.com
 // checkout comes back "unknown" with every ticket reference surfaced rather
 // than filed into somebody else's idea of personal and internal. Only the
-// checkout_roots host rule still marks a path internal (docs/adr/0048).
+// checkout_roots host rule still marks a path internal (docs/adr/0001).
 func TestUnconfiguredClassificationIsInert(t *testing.T) {
 	cfg := Config{}.WithDefaults()
 

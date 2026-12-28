@@ -1,0 +1,14 @@
+{
+  "name": "worklog",
+  "owner": {
+    "name": "mad01",
+    "url": "https://github.com/mad01"
+  },
+  "plugins": [
+    {
+      "name": "worklog",
+      "source": "./",
+      "description": "The worklog skill and MCP server: save and resume work state across agent sessions, keyed by ticket or topic."
+    }
+  ]
+}

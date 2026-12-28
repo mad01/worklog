@@ -140,7 +140,7 @@ func (s *Store) Checkpoint(key string, in CheckpointInput) (*Item, error) {
 	if err := s.commit(fmt.Sprintf("worklog: checkpoint %s", key)); err != nil {
 		return nil, err
 	}
-	// The item is returned even when only the push fails (docs/adr/0049).
+	// The item is returned even when only the push fails (docs/adr/0002).
 	return it, s.maybePush()
 }
 

@@ -14,7 +14,7 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
 	"github.com/mad01/thismoon/kit/mcptest"
-	"github.com/mad01/thismoon/tools/worklog/internal/store"
+	"github.com/mad01/worklog/internal/store"
 )
 
 func TestBuildZeroHintEmptyStore(t *testing.T) {
