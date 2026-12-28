@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.16.1](https://github.com/mad01/worklog/compare/v0.16.0...v0.16.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** bump github.com/mad01/thismoon ([#6](https://github.com/mad01/worklog/issues/6)) ([fc150c4](https://github.com/mad01/worklog/commit/fc150c4fc754fc51559ec3ff2d9d72b983f3bccc))
+
 ## [0.16.0](https://github.com/mad01/worklog/compare/v0.15.0...v0.16.0) (2026-12-28)
 
 
