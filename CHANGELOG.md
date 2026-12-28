@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.16.0](https://github.com/mad01/worklog/compare/v0.15.0...v0.16.0) (2026-12-28)
+
+
+### Features
+
+* build, test and release from this repo ([#1](https://github.com/mad01/worklog/issues/1)) ([dd8e40a](https://github.com/mad01/worklog/commit/dd8e40a256fcb6e564fd54686e1530abdca01772))
+
 ## [0.15.0](https://github.com/mad01/thismoon/compare/worklog/v0.14.1...worklog/v0.15.0) (2026-12-18)
 
 
