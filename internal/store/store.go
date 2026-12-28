@@ -18,12 +18,12 @@ import (
 
 	"github.com/mad01/thismoon/kit/agentdoc"
 	"github.com/mad01/thismoon/kit/confdir"
-	"github.com/mad01/thismoon/tools/worklog"
+	"github.com/mad01/worklog"
 )
 
 // ErrPush marks a write that was committed locally but could not be pushed to
 // the configured upstream. Callers surface it as a warning, not a failure
-// (docs/adr/0049).
+// (docs/adr/0002).
 var ErrPush = errors.New("worklog: push failed")
 
 // Remote is the store's resolved upstream: the git URL origin should point at
@@ -41,7 +41,7 @@ type Store struct {
 }
 
 // DefaultRoot returns $WORKLOG_DIR, or worklog.DefaultRoot with ~ expanded.
-// An unresolvable home directory is an error (docs/adr/0011): a store rooted
+// An unresolvable home directory is an error (thismoon ADR-0011): a store rooted
 // at a relative path would scatter work items through whatever directory each
 // caller happened to start in.
 func DefaultRoot() (string, error) {
@@ -82,7 +82,7 @@ func (s *Store) Exists(key string) bool {
 // ensureGit makes the store directory a usable git repo. Failure here is the
 // store-broken chokepoint every write shares (the CLI and the MCP tools both
 // call through it), so the error carries the operating-doc hint
-// (docs/adr/0009).
+// (thismoon ADR-0009).
 func (s *Store) ensureGit() error {
 	return agentdoc.Hint(s.initGit(), worklog.Facts())
 }
@@ -93,7 +93,7 @@ func (s *Store) ensureGit() error {
 // configured remote on its next write.
 func (s *Store) initGit() error {
 	// A failed bootstrap clone leaves a local repo, and the push that follows
-	// reports the remote problem as ErrPush (docs/adr/0049).
+	// reports the remote problem as ErrPush (docs/adr/0002).
 	_ = s.EnsureCloned()
 	if err := os.MkdirAll(s.Root, 0o755); err != nil {
 		return err

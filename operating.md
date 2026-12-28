@@ -31,8 +31,8 @@ MCP tools fail while the CLI works: the MCP host runs whatever binary was
 registered, separately from the one on PATH. On macOS an adhoc-signed binary
 whose provenance drifted (a manual copy over the installed file) is killed
 on exec, which surfaces as the MCP server dying at startup. Reinstall from
-the thismoon checkout with `make install` in tools/worklog (it strips xattrs
-and re-signs), then restart the MCP host.
+the worklog checkout with `make install` (it strips xattrs and re-signs),
+then restart the MCP host.
 
 Checkpoint returns a push warning: the write and local commit succeeded;
 only the push to the configured upstream failed (network, auth, or a

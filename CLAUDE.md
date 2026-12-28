@@ -19,7 +19,14 @@ worklog/
     mcpserver/       MCP tool wiring (server.go, tools.go)
     config/          optional config.yaml (ticket-firewall strings, store remote); path via kit/confdir
     scan/            reads Claude session transcripts, emits per-session JSON digests (see `scan` below)
-  Makefile           package path github.com/mad01/thismoon/tools/worklog (monorepo module, no own go.mod)
+  skills/worklog/    the Claude skill that drives the MCP tools
+  recipes/worklog/   the ralph recipe: build, install, skill links
+  .claude-plugin/    the Claude Code plugin: the skill plus the MCP server registration
+  docs/adr/          decision records for this repo (see Decision records)
+  docs/releasing.md  how releases are cut, signed and verified; the repo settings they need
+  llms.txt           docs index; CI fails when a root doc or a skill has no line in it
+  go.mod             module github.com/mad01/worklog; kit/ and buildinfo come from the github.com/mad01/thismoon module
+  Makefile           build, install, test and lint targets; buildinfo.mk holds the ldflags
 ```
 
 ## How it works
@@ -39,8 +46,8 @@ change.
 
 `scan` (package `internal/scan`) reads local Claude session transcripts. It
 emits one compact JSON digest per recent session (repos, tickets, title,
-per-day activity, first/last prompts) so `/worklog-backfill` can cluster and
-import past work without pulling raw transcripts into context. Window via
+per-day activity, first/last prompts) so an agent can cluster and import past
+work without pulling raw transcripts into context. Window via
 `--since Nd` or a Go duration, the span grammar `kit/timespan` shares with
 moondb and events; override the transcript root with
 `$CLAUDE_PROJECTS_DIR` (used by tests). The span must be positive, so `0d` and
@@ -48,8 +55,8 @@ moondb and events; override the transcript root with
 
 `scan` extracts ticket ids from prompt text: uppercase project keys
 (`[A-Z]{2,}-\d+`, covering both Linear `ENG-123` and Jira `ABC-1234`), github
-issue/PR URLs (`github.com/<o>/<r>/issues|pull/<n>` → `#n`), and bare `#NN`
-(addresses issue #55). It also tags each session's `context` (`personal`,
+issue/PR URLs (`github.com/<o>/<r>/issues|pull/<n>` → `#n`), and bare `#NN`.
+It also tags each session's `context` (`personal`,
 `internal`, `mixed`, `unknown`) from the paths it touched and **filters
 `tickets[]` to that world** by key prefix so personal and internal refs never
 co-mingle. A personal item carries Linear `MAD-NN` (and legacy `#NN`) but
@@ -124,7 +131,8 @@ defaults. GOPATH-style checkouts of non-github.com hosts count as internal
 derived, never enumerated (same principle as belt's public/internal remote
 check), which is why it can ship with a default when the marker lists cannot.
 The machine's values ship via the consuming repo's config overlay
-(docs/adr/0006).
+([thismoon ADR-0006](https://github.com/mad01/thismoon/blob/main/docs/adr/0006-recipe-layering-and-platform-deps.md)).
+The firewall's decision record is docs/adr/0001.
 
 ## Data model & storage
 
@@ -156,7 +164,7 @@ context-pipeline.json, agent-card.json.
 ## Build / install / test
 
 ```bash
-make build    # ./worklog (build metadata via ldflags, from ../../buildinfo.mk)
+make build    # ./worklog (build metadata via ldflags, from buildinfo.mk)
 make install  # build + cp to ~/code/bin/worklog + adhoc codesign
 make test     # go test ./...
 ```
@@ -231,12 +239,13 @@ the CLI (see How it works). `worklog_checkpoint`, `worklog_list`,
   There is no merge strategy: the assumption is one writer at a time, so
   concurrent checkpoints of the same item from two machines will conflict —
   run `worklog sync` when switching machines. A failed push degrades to a
-  warning; the write always lands locally.
+  warning; the write always lands locally (docs/adr/0002).
 - **`remote.upstreams` is retired.** The profile-keyed upstream map, resolved
   by reading ralph's `config.local.toml`, is gone: a machine's class is
   written once at provisioning time and does not change between runs. So the
-  overlay installs the machine's own `url` (same conclusion as docs/adr/0010 for
-  the guard tools). A config still carrying `upstreams` with no `url` gets a
+  overlay installs the machine's own `url` (same conclusion as
+  [thismoon ADR-0010](https://github.com/mad01/thismoon/blob/main/docs/adr/0010-standalone-guard-tool-configs.md)
+  for the guard tools). A config still carrying `upstreams` with no `url` gets a
   stderr warning rather than a store that quietly stopped pushing.
 - **A broken config is fatal everywhere but `worklog config`.** A missing file
   is fine (defaults); a file that exists and will not read or parse stops the
@@ -251,18 +260,25 @@ the CLI (see How it works). `worklog_checkpoint`, `worklog_list`,
   one. worklog is CLI + MCP only, so there is no `/version` endpoint; the MCP
   server reports the same token as its server version.
 
+## Decision records
+
+This repo's records live in `docs/adr/NNNN-slug.md`, and code and docs point
+at one as `docs/adr/NNNN`. A record that governs thismoon as a whole or
+several of its tools stays in thismoon: a code comment names it
+`thismoon ADR-NNNN`, and a doc links that text to the record on GitHub.
+
 ## See also
 
-- Recipe: `recipes/worklog/recipe.toml` (this repo: build/install; wave 0,
-  builds before MCP registration)
+- Recipe: `recipes/worklog/recipe.toml` in this repo (build/install, skill
+  links; wave 0, builds before MCP registration), loaded by ralph from the
+  `worklog` recipe source; `recipes/worklog/CLAUDE.md` has the details
+- Releases: `docs/releasing.md`
 - MCP registration (consuming repo): `worklog mcp` registered with the MCP
   host, unsandboxed as first-party code
 - Config overlay (consuming repo): the companion recipe ships
   `~/.config/worklog/config.yaml` with the machine's firewall strings and its
   own `remote.url` — both are now machine-specific with no compiled fallback
-- Permissions + skills (consuming repo): `Bash(worklog:*)` /
-  `mcp__worklog__*` permissions and the worklog + worklog-backfill Claude
-  skills reference personal paths and ticket-key conventions, so they stay
-  machine-private
-- See docs/adr/0006 for the two-layer build/install vs. machine-private
-  wiring split
+- Permissions (consuming repo): the `Bash(worklog:*)` and `mcp__worklog__*`
+  permissions stay machine-private
+- The split between build/install here and machine-private wiring there:
+  [thismoon ADR-0006](https://github.com/mad01/thismoon/blob/main/docs/adr/0006-recipe-layering-and-platform-deps.md)

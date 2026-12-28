@@ -6,7 +6,7 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
 	"github.com/mad01/thismoon/kit/agentdoc"
-	"github.com/mad01/thismoon/tools/worklog"
+	"github.com/mad01/worklog"
 )
 
 const Name = "worklog"

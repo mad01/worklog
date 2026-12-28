@@ -39,10 +39,13 @@ enforces a ticket firewall. Each session is tagged personal or internal
 from the paths it touches, and extracted ticket ids are filtered to that
 world so the two never co-mingle in one item. The firewall's machine-specific strings
 ship as a configuration overlay from the consuming repo, per the two-layer
-recipe split (docs/adr/0006). They have no built-in values at all. A
+recipe split
+([thismoon ADR-0006](https://github.com/mad01/thismoon/blob/main/docs/adr/0006-recipe-layering-and-platform-deps.md)).
+They have no built-in values at all. A
 compiled-in guess about which prefixes and paths are personal would misfile
-another machine's sessions, so an unconfigured worklog classifies nothing
-and surfaces every reference for review instead.
+another machine's sessions, so an unconfigured worklog applies only the host
+rule for checkouts (docs/adr/0001) and surfaces every other reference for
+review instead.
 
 ## Non-goals
 

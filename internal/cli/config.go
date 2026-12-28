@@ -6,8 +6,8 @@ import (
 	"github.com/spf13/cobra"
 	"gopkg.in/yaml.v3"
 
-	"github.com/mad01/thismoon/tools/worklog/internal/config"
-	"github.com/mad01/thismoon/tools/worklog/internal/scan"
+	"github.com/mad01/worklog/internal/config"
+	"github.com/mad01/worklog/internal/scan"
 )
 
 // configReference documents every setting worklog reads, shipped in the binary

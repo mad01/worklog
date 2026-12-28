@@ -2,8 +2,7 @@ BIN      ?= worklog
 PREFIX   ?= $(HOME)/code/bin
 DEST     := $(PREFIX)/$(BIN)
 
-COMPONENT := worklog
-include ../../buildinfo.mk
+include buildinfo.mk
 
 .PHONY: build install resign clean test tidy fmt lint
 
@@ -15,6 +14,9 @@ install: build
 	cp $(BIN) $(DEST)
 	$(MAKE) resign BIN=$(DEST)
 
+# Strip com.apple.provenance xattr and re-apply adhoc signature.
+# macOS 15+ taskgated kills adhoc-signed binaries whose provenance xattr
+# no longer matches the on-disk signature.
 resign:
 	@if [ "$$(uname)" = "Darwin" ]; then \
 		xattr -c $(BIN); \

@@ -1,7 +1,7 @@
 // Package scan reads local Claude Code session transcripts and distills each
-// recent session into a compact digest. It exists so the /worklog-backfill
-// skill can reason over a small JSON summary instead of pulling megabytes of
-// raw transcript into context.
+// recent session into a compact digest. It exists so an agent can import
+// past work from a small JSON summary instead of pulling megabytes of raw
+// transcript into context.
 package scan
 
 import (
@@ -33,7 +33,7 @@ type Session struct {
 	// Context is the ticket world this session belongs to, derived from the
 	// paths it touched (cwd lines and the checkout paths named in tool-call
 	// inputs): "personal", "internal", "mixed", or "unknown". Tickets is
-	// filtered to match it (docs/adr/0048).
+	// filtered to match it (docs/adr/0001).
 	Context      string   `json:"context"`
 	Repos        []string `json:"repos,omitempty"`
 	Branches     []string `json:"branches,omitempty"`
@@ -68,8 +68,8 @@ var (
 
 // Config carries the ticket-firewall strings. The machine's real values ship
 // via the consuming repo's config overlay, worklog's config.yaml
-// (docs/adr/0006). The three classification lists have no compiled-in values
-// (docs/adr/0048).
+// (thismoon ADR-0006). The three classification lists have no compiled-in values
+// (docs/adr/0001).
 type Config struct {
 	LinearPrefixes      []string
 	PersonalPathMarkers []string
@@ -89,7 +89,7 @@ var defaultConfig = Config{
 
 // WithDefaults returns c with the two path-shape fields filled from the
 // built-in defaults when they are empty. The classification lists pass
-// through as written, empty included (docs/adr/0048). Scan applies this
+// through as written, empty included (docs/adr/0001). Scan applies this
 // before scanning; `worklog config` applies it to print the settings in
 // effect.
 func (c Config) WithDefaults() Config {
@@ -155,7 +155,7 @@ func ticketContext(personal, internal bool) string {
 // line's cwd or a checkout path named in a tool call. A path can match
 // neither (e.g. a tmp dir), which leaves the session "unknown". Beyond the
 // configured markers, a GOPATH-style checkout of any non-github.com host
-// counts as internal (docs/adr/0048).
+// counts as internal (docs/adr/0001).
 func classifyPath(cfg Config, p string) (personal, internal bool) {
 	for _, m := range cfg.PersonalPathMarkers {
 		if strings.Contains(p, m) {
@@ -191,7 +191,7 @@ func internalHostCheckout(cfg Config, p string) bool {
 
 // resolveTickets filters a session's tickets to its world: personal keeps the
 // Linear keys and #NN numbers, internal keeps the other keys, and mixed or
-// unknown keeps all of them (docs/adr/0048).
+// unknown keeps all of them (docs/adr/0001).
 func resolveTickets(context string, linear, jira, issues *set) []string {
 	switch context {
 	case "personal":
@@ -219,7 +219,7 @@ const DefaultProjectsDir = "~/.claude/projects"
 
 // ProjectsDir returns $CLAUDE_PROJECTS_DIR, or DefaultProjectsDir expanded.
 // An unresolvable home directory is an error rather than a directory relative
-// to wherever the process started (docs/adr/0011).
+// to wherever the process started (thismoon ADR-0011).
 func ProjectsDir() (string, error) {
 	if d := os.Getenv("CLAUDE_PROJECTS_DIR"); d != "" {
 		return confdir.Expand(d)
@@ -537,7 +537,7 @@ func (d *digest) addCheckout(dir string) {
 
 // classify ORs a path's world into the session's. cwd lines and tool-call
 // paths are pooled with no precedence between them, so a session that touches
-// both worlds through either source is "mixed" (docs/adr/0048).
+// both worlds through either source is "mixed" (docs/adr/0001).
 func (d *digest) classify(p string) {
 	personal, internal := classifyPath(d.cfg, p)
 	d.personal = d.personal || personal
