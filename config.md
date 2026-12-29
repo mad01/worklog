@@ -11,7 +11,8 @@ working directory.
 
 The file is optional and so is every key in it. With no file at all worklog
 runs on its built-in defaults. A file that **is** there and cannot be read or
-parsed stops the command instead. It carries this machine's ticket-firewall
+parsed stops the command instead, and `worklog doctor` reports it as a
+failed check. It carries this machine's ticket-firewall
 strings and the store's push remote, and dropping those silently looks
 exactly like working software. `worklog config` is the one exception — it
 prints the problem and the defaults, since explaining a broken config is

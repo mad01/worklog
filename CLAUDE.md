@@ -18,6 +18,7 @@ worklog/
     store/           the on-disk tree: items, per-repo notes, git, repo detection
     mcpserver/       MCP tool wiring (server.go, tools.go)
     config/          optional config.yaml (ticket-firewall strings, store remote); path via kit/confdir
+    selfcheck/       the `worklog doctor` check list; read-only, never contacts the remote
     scan/            reads Claude session transcripts, emits per-session JSON digests (see `scan` below)
   skills/worklog/    the Claude skill that drives the MCP tools
   recipes/worklog/   the ralph recipe: build, install, skill links
@@ -182,6 +183,7 @@ worklog path [key]
 worklog sync       # fast-forward pull then push against the configured remote
 worklog scan --since 14d   # digest ~/.claude/projects/*/*.jsonl as JSON; see How it works
 worklog config     # config file location + the settings in effect; --help carries the annotated reference
+worklog doctor     # check config, git, the store and unpushed commits; read-only, exit 1 on a failure
 worklog docs       # print the embedded operating doc (runtime debugging for agents and humans)
 worklog mcp        # MCP stdio server (blocks)
 worklog version [-o json]
@@ -247,9 +249,10 @@ the CLI (see How it works). `worklog_checkpoint`, `worklog_list`,
   [thismoon ADR-0010](https://github.com/mad01/thismoon/blob/main/docs/adr/0010-standalone-guard-tool-configs.md)
   for the guard tools). A config still carrying `upstreams` with no `url` gets a
   stderr warning rather than a store that quietly stopped pushing.
-- **A broken config is fatal everywhere but `worklog config`.** A missing file
+- **A broken config is fatal everywhere but `worklog config` and `worklog doctor`.** A missing file
   is fine (defaults); a file that exists and will not read or parse stops the
-  command, because it decides where writes get pushed. `worklog config` prints
+  command, because it decides where writes get pushed. `worklog doctor` reports
+  it as a failed check, and `worklog config` prints
   the error and the defaults instead — it is the command you run to find out
   what broke.
 - **Version probe convention.** `worklog version -o json` returns the shared

@@ -17,12 +17,14 @@ import (
 	"github.com/mad01/thismoon/buildinfo"
 	"github.com/mad01/thismoon/kit/agentdoc"
 	"github.com/mad01/thismoon/kit/agentdoc/agentcli"
+	"github.com/mad01/thismoon/kit/doctor"
 	"github.com/mad01/thismoon/kit/envdefault"
 	"github.com/mad01/thismoon/kit/timespan"
 	"github.com/mad01/worklog"
 	"github.com/mad01/worklog/internal/config"
 	"github.com/mad01/worklog/internal/mcpserver"
 	"github.com/mad01/worklog/internal/scan"
+	"github.com/mad01/worklog/internal/selfcheck"
 	"github.com/mad01/worklog/internal/store"
 )
 
@@ -50,6 +52,7 @@ func root() *cobra.Command {
 	c.AddCommand(
 		versionCmd(),
 		agentcli.DocsCommand(worklog.OperatingDoc, worklog.Facts()),
+		a.doctorCmd(),
 		a.newCmd(),
 		a.checkpointCmd(),
 		a.listCmd(),
@@ -75,8 +78,9 @@ directory.
   store   %s (override with $WORKLOG_DIR)
   config  %s (override with --config or $WORKLOG_CONFIG)
 
-'worklog config' prints the settings in effect; 'worklog docs' prints the
-operating doc.`, worklog.DefaultRoot, defaultConfigPath())
+'worklog doctor' checks the config, git and the store; 'worklog config' prints
+the settings in effect; 'worklog docs' prints the operating doc.`,
+		worklog.DefaultRoot, defaultConfigPath())
 }
 
 // defaultConfigPath is the compiled default for help text. A home directory
@@ -140,6 +144,14 @@ func warnPush(err error) error {
 		return nil
 	}
 	return err
+}
+
+// doctorCmd checks the config file and store this invocation resolved. It
+// skips a.store(), which would clone a missing store.
+func (a *app) doctorCmd() *cobra.Command {
+	return agentcli.DoctorCommand(worklog.Facts(), func(context.Context) []doctor.Check {
+		return selfcheck.Checks(a.configPath)
+	})
 }
 
 func (a *app) syncCmd() *cobra.Command {

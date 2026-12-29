@@ -15,5 +15,6 @@ func Facts() agentdoc.Facts {
 		Bin:       "worklog",
 		Purpose:   "resumable cross-session work state keyed by ticket or topic, not working directory",
 		StorePath: DefaultRoot,
+		HasDoctor: true,
 	}
 }

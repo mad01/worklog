@@ -27,6 +27,13 @@ file was read and the settings in effect.
 
 ## failure modes
 
+`{{.Bin}} doctor` checks for the local causes below: a config that does not
+load or still sets remote.upstreams, git missing from PATH, a store that is
+not a readable git repo, and an item that does not load. It also names the
+number of unpushed commits. It only reads, never contacts the remote, and
+exits 1 when a check fails. A missing config file or store is a note, not a
+failure.
+
 MCP tools fail while the CLI works: the MCP host runs whatever binary was
 registered, separately from the one on PATH. On macOS an adhoc-signed binary
 whose provenance drifted (a manual copy over the installed file) is killed
@@ -48,10 +55,11 @@ substring-matches keys and content. Try the ticket id, then a topic word.
 
 Every command fails with a config error. A config file that exists but
 cannot be read or parsed stops worklog rather than being ignored, because it
-carries the store's push remote. `{{.Bin}} config` is the exception — it
-prints the problem and the defaults. Stopped pushing after an upgrade with
-no error at all: the config still keys its upstream by machine profile
-(remote.upstreams), which is no longer read; set remote.url instead.
+carries the store's push remote. Two commands still run: `{{.Bin}} doctor`
+reports the problem as a failed check, and `{{.Bin}} config` prints it with
+the defaults. Stopped pushing after an upgrade with no error at all: the
+config still keys its upstream by machine profile (remote.upstreams), which
+is no longer read; set remote.url instead.
 
 Checkpoint recorded no repo: repo detection needs a real working directory.
 The CLI uses its own cwd; the MCP server process runs from /, so the
@@ -78,8 +86,9 @@ restart the MCP host (or the session) to pick it up.
 
 ## first moves
 
-1. `worklog list` (confirms the binary runs and the store loads)
-2. `worklog path` (prints the store root; check it exists and is a git repo)
+1. `worklog doctor` (checks the config, git, the store and its items)
+2. `worklog list` (shows every item, newest first)
 3. `worklog search <ticket or topic word>` when the item key is unknown
 4. `worklog version -o json` after an install, then restart the MCP host
-5. `git -C <store root> log --oneline -5` (confirms writes are committing)
+5. `git -C <store root> log --oneline -5` (confirms writes are committing;
+   `worklog path` prints the store root)

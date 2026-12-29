@@ -66,8 +66,9 @@ the defaults, since explaining a broken config is what it is for.
 
 ` + configReference + `
 
-Pair it with docs: docs prints the operating doc (runtime behavior, failure
-modes, first moves), config shows which file and key to change.`,
+Pair it with doctor and docs: doctor checks the config, git and the store,
+docs prints the operating doc (runtime behavior, failure modes, first moves),
+config shows which file and key to change.`,
 		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			out := cmd.OutOrStdout()
