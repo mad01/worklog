@@ -2,7 +2,7 @@
 
 > A CLI and a Model Context Protocol (MCP) server that keep resumable work state for long tasks across agent sessions, keyed by ticket or topic and not by working directory. The store is a local git repo of markdown files, with an optional private remote. Release binaries are for macOS on Apple Silicon.
 
-One Go module, `github.com/mad01/worklog`, under the MIT license. The binary prints its agent-facing docs with `worklog docs`.
+One Go module, `github.com/mad01/worklog`, under the MIT license. The binary prints its agent-facing docs with `worklog docs` and checks its own setup with `worklog doctor`.
 
 ## Docs
 

@@ -23,6 +23,7 @@ internal/store/      the on-disk tree: store.go (root, git plumbing, List,
 internal/scan/       session-transcript digestion and the ticket firewall
 internal/config/     optional ~/.config/worklog/config.yaml (firewall
                      strings), path override via $WORKLOG_CONFIG
+internal/selfcheck/  the `worklog doctor` checks, read-only
 internal/mcpserver/  MCP wiring (server.go, tools.go)
 ```
 
@@ -77,7 +78,7 @@ defaults, while one that exists and will not parse stops the command.
 ## Interfaces
 
 CLI: `checkpoint`, `list`, `show`, `search`, `status`, `new`, `path`,
-`scan`, `mcp`, and `version` (bare token, or the shared four-key build
+`sync`, `scan`, `config`, `doctor`, `docs`, `mcp`, and `version` (bare token, or the shared four-key build
 metadata object with `-o json`). The build metadata is injected via ldflags
 into the shared `github.com/mad01/thismoon/buildinfo` package, which also
 backs the `worklog --version` flag and the MCP server's reported version.

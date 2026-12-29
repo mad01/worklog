@@ -203,7 +203,7 @@ func buildZeroHint(s *store.Store, filteredNote string) *listZeroHint {
 	hint := &listZeroHint{ItemsStored: len(all)}
 	if len(all) == 0 {
 		hint.Notes = []string{
-			"the store holds no items: nothing has been checkpointed on this machine, or the store clone failed silently (run 'worklog docs' to debug)",
+			"the store holds no items: nothing has been checkpointed on this machine, or the store clone failed silently (run 'worklog doctor' to check)",
 		}
 		return hint
 	}

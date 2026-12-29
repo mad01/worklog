@@ -106,6 +106,9 @@ worklog status ABC-1234 done
 
 # Which config file is read, and the settings in effect:
 worklog config
+
+# Check the config, git and the store (read-only; exits 1 on a failure):
+worklog doctor
 ```
 
 ## MCP
@@ -134,9 +137,9 @@ split.
 No backing service has to be running: the MCP process reads and writes
 `~/code/worklog` directly, the same store the CLI uses. Confirm the server
 is registered with `claude mcp list`, which should list `worklog` among the
-connected servers. There is no `worklog doctor`; `worklog docs` prints the
-embedded operating doc (runtime behavior, failure modes, first moves)
-instead.
+connected servers. When a tool errors, run `worklog doctor`: it checks the
+config, git and the store, and changes nothing. `worklog docs` prints the
+embedded operating doc (runtime behavior, failure modes, first moves).
 
 ## Where things live
 
