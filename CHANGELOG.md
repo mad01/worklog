@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.0](https://github.com/mad01/worklog/compare/v0.16.1...v0.17.0) (2026-12-29)
+
+
+### Features
+
+* add worklog doctor ([#8](https://github.com/mad01/worklog/issues/8)) ([25299ad](https://github.com/mad01/worklog/commit/25299ad6f5abedea73bf935331a18ab37443b89a))
+
 ## [0.16.1](https://github.com/mad01/worklog/compare/v0.16.0...v0.16.1) (2026-12-28)
 
 
