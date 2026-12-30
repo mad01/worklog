@@ -33,7 +33,7 @@ Each release carries:
 
 The MCP bundle is also released a second time, alone, under the tag `mcpb-worklog-X.Y.Z`. That release is never marked latest. The MCP registry entry points at it, so a re-run of the `artifacts` job never changes the file the registry names. The last step publishes `server.json` to the MCP registry with a pinned `mcp-publisher`.
 
-The build sets the four variables of the `github.com/mad01/thismoon/buildinfo` package, the same ones `buildinfo.mk` sets for a local build:
+The build sets the four variables of the `github.com/mad01/moon-kit/buildinfo` package, the same ones `buildinfo.mk` sets for a local build:
 
 | Variable | Release build |
 |---|---|

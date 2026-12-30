@@ -3,7 +3,7 @@ module github.com/mad01/worklog
 go 1.27.5
 
 require (
-	github.com/mad01/thismoon v0.1.0
+	github.com/mad01/moon-kit v0.1.0
 	github.com/modelcontextprotocol/go-sdk v1.9.1
 	github.com/spf13/cobra v1.10.2
 	gopkg.in/yaml.v3 v3.0.1
