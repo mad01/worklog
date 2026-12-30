@@ -1,6 +1,6 @@
 package worklog
 
-import "github.com/mad01/thismoon/kit/agentdoc"
+import "github.com/mad01/moon-kit/agentdoc"
 
 // DefaultRoot is the store directory when WORKLOG_DIR is unset. The leading ~
 // is expanded at runtime by the store, never at build time.

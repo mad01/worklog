@@ -20,7 +20,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/mad01/thismoon/kit/confdir"
+	"github.com/mad01/moon-kit/confdir"
 )
 
 // Session is the compact digest of one transcript file.

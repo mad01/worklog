@@ -14,12 +14,12 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/spf13/cobra"
 
-	"github.com/mad01/thismoon/buildinfo"
-	"github.com/mad01/thismoon/kit/agentdoc"
-	"github.com/mad01/thismoon/kit/agentdoc/agentcli"
-	"github.com/mad01/thismoon/kit/doctor"
-	"github.com/mad01/thismoon/kit/envdefault"
-	"github.com/mad01/thismoon/kit/timespan"
+	"github.com/mad01/moon-kit/agentdoc"
+	"github.com/mad01/moon-kit/agentdoc/agentcli"
+	"github.com/mad01/moon-kit/buildinfo"
+	"github.com/mad01/moon-kit/doctor"
+	"github.com/mad01/moon-kit/envdefault"
+	"github.com/mad01/moon-kit/timespan"
 	"github.com/mad01/worklog"
 	"github.com/mad01/worklog/internal/config"
 	"github.com/mad01/worklog/internal/mcpserver"
@@ -202,7 +202,7 @@ func (a *app) scanCmd() *cobra.Command {
 }
 
 // parseSince reads the --since window in the fleet's shared span grammar
-// (kit/timespan): whole days such as 14d, or a Go duration such as 336h.
+// (moon-kit/timespan): whole days such as 14d, or a Go duration such as 336h.
 func parseSince(s string) (time.Duration, error) {
 	d, err := timespan.Parse(s)
 	if err != nil {

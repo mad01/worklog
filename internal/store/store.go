@@ -16,8 +16,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mad01/thismoon/kit/agentdoc"
-	"github.com/mad01/thismoon/kit/confdir"
+	"github.com/mad01/moon-kit/agentdoc"
+	"github.com/mad01/moon-kit/confdir"
 	"github.com/mad01/worklog"
 )
 

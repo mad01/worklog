@@ -13,7 +13,7 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/mad01/thismoon/kit/mcptest"
+	"github.com/mad01/moon-kit/mcptest"
 	"github.com/mad01/worklog/internal/store"
 )
 

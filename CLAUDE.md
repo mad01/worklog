@@ -17,7 +17,7 @@ worklog/
     cli/             cobra command tree (incl. the `mcp` subcommand)
     store/           the on-disk tree: items, per-repo notes, git, repo detection
     mcpserver/       MCP tool wiring (server.go, tools.go)
-    config/          optional config.yaml (ticket-firewall strings, store remote); path via kit/confdir
+    config/          optional config.yaml (ticket-firewall strings, store remote); path via moon-kit's confdir
     selfcheck/       the `worklog doctor` check list; read-only, never contacts the remote
     scan/            reads Claude session transcripts, emits per-session JSON digests (see `scan` below)
   skills/worklog/    the Claude skill that drives the MCP tools
@@ -26,7 +26,7 @@ worklog/
   docs/adr/          decision records for this repo (see Decision records)
   docs/releasing.md  how releases are cut, signed and verified; the repo settings they need
   llms.txt           docs index; CI fails when a root doc or a skill has no line in it
-  go.mod             module github.com/mad01/worklog; kit/ and buildinfo come from the github.com/mad01/thismoon module
+  go.mod             module github.com/mad01/worklog; the shared packages (agentdoc, buildinfo, confdir, ...) come from github.com/mad01/moon-kit
   Makefile           build, install, test and lint targets; buildinfo.mk holds the ldflags
 ```
 
@@ -49,8 +49,8 @@ change.
 emits one compact JSON digest per recent session (repos, tickets, title,
 per-day activity, first/last prompts) so an agent can cluster and import past
 work without pulling raw transcripts into context. Window via
-`--since Nd` or a Go duration, the span grammar `kit/timespan` shares with
-moondb and events; override the transcript root with
+`--since Nd` or a Go duration, the span grammar moon-kit's `timespan` package
+shares with moondb and events; override the transcript root with
 `$CLAUDE_PROJECTS_DIR` (used by tests). The span must be positive, so `0d` and
 `-1h`, which older builds accepted, are now an error.
 
@@ -258,7 +258,7 @@ the CLI (see How it works). `worklog_checkpoint`, `worklog_list`,
 - **Version probe convention.** `worklog version -o json` returns the shared
   four-key build metadata object (`version`, `commit`, `tag`, `build_time`,
   every key present and `""` when unknown) from
-  `github.com/mad01/thismoon/buildinfo`, so ralph can check which build is
+  `github.com/mad01/moon-kit/buildinfo`, so ralph can check which build is
   installed. Plain `worklog version` stays a bare token — status parses it as
   one. worklog is CLI + MCP only, so there is no `/version` endpoint; the MCP
   server reports the same token as its server version.
