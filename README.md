@@ -1,6 +1,6 @@
 # worklog
 
-![worklog: work state you can resume, keyed by task. A pixel art log plants a checkpoint flag and holds a notebook.](docs/banner.png)
+![worklog: work state you can resume, keyed by task. A hand-drawn style log plants a checkpoint flag at the end of a dotted trail.](docs/banner.png)
 
 Resumable, ticket/topic-keyed cross-session work state: a CLI and MCP server.
 
