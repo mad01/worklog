@@ -159,6 +159,7 @@ directory per item:
 ```bash
 make build    # ./worklog
 make test     # go test ./...
+make llms     # llms.txt lists every doc and every link in it resolves
 ```
 
 See [`CLAUDE.md`](CLAUDE.md) for the store internals, MCP tool signatures, and

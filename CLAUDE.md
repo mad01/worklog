@@ -25,7 +25,7 @@ worklog/
   .claude-plugin/    the Claude Code plugin: the skill plus the MCP server registration
   docs/adr/          decision records for this repo (see Decision records)
   docs/releasing.md  how releases are cut, signed and verified; the repo settings they need
-  llms.txt           docs index; CI fails when a root doc or a skill has no line in it
+  llms.txt           docs index; `make llms` fails when a root doc or a skill has no line in it
   go.mod             module github.com/mad01/worklog; the shared packages (agentdoc, buildinfo, confdir, ...) come from github.com/mad01/moon-kit
   Makefile           build, install, test and lint targets; buildinfo.mk holds the ldflags
 ```
@@ -165,10 +165,11 @@ context-pipeline.json, agent-card.json.
 ## Build / install / test
 
 ```bash
-make check    # build, test and lint: the gate
+make check    # build, test, lint and llms: the gate
 make build    # ./worklog (build metadata via ldflags, from buildinfo.mk)
-make install  # build + cp to ~/code/bin/worklog + adhoc codesign
+make install  # build + cp to ~/code/bin/worklog + codesign (local signing identity, else adhoc)
 make test     # go test ./...
+make llms     # llms.txt lists every doc and every link in it resolves
 ```
 
 A change is done when `make check` passes after the last edit. Report its last lines and its exit code.
