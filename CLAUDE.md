@@ -165,10 +165,13 @@ context-pipeline.json, agent-card.json.
 ## Build / install / test
 
 ```bash
+make check    # build, test and lint: the gate
 make build    # ./worklog (build metadata via ldflags, from buildinfo.mk)
 make install  # build + cp to ~/code/bin/worklog + adhoc codesign
 make test     # go test ./...
 ```
+
+A change is done when `make check` passes after the last edit. Report its last lines and its exit code.
 
 ## Commands
 

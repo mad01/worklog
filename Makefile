@@ -4,7 +4,7 @@ DEST     := $(PREFIX)/$(BIN)
 
 include buildinfo.mk
 
-.PHONY: build install resign clean test tidy fmt lint
+.PHONY: build install resign clean test tidy fmt lint check
 
 build:
 	go build -ldflags "$(BUILDINFO_LDFLAGS)" -o $(BIN) ./cmd/worklog
@@ -41,3 +41,6 @@ lint:
 
 clean:
 	rm -f $(BIN)
+
+# The gate: a change is done when this passes after the last edit.
+check: build test lint
